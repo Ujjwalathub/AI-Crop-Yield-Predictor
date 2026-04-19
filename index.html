@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Yield Predictor</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> 
+</head>
+<body>
+    <header>    
+        <h1>🌾 AI Crop Yield Predictor</h1>
+        <p>Powered by Random Forest Machine Learning Model</p>
+        <div style="margin-top: 1rem; font-size: 0.95rem;">
+            <span style="display: inline-block; margin: 0.5rem 1rem;">
+                📊 Model Accuracy: <strong style="color: #FFD700;">98.11% (R² = 0.9811)</strong>
+            </span>
+            <span style="display: inline-block; margin: 0.5rem 1rem;">
+                🌳 Algorithm: <strong>Random Forest (100 Trees)</strong>
+            </span>
+        </div>
+        <p id="statusBar" style="font-size: 0.9rem; margin-top: 0.5rem;"></p>
+    </header>
+
+    <main class="container">
+        <!-- TOP SECTION: Model Information & Analysis in Parallel -->
+        <div class="layout-wrapper">
+            <!-- LEFT: Model Information & Performance -->
+            <div class="column-left">
+                <section class="card info-card">
+                    <h2>📋 Model Information & Performance</h2>
+                    <div class="info-grid">
+                        <div class="info-box">
+                            <h4>Model Accuracy</h4>
+                            <p class="metric-value">98.11%</p>
+                            <p class="metric-label">R² Score (Excellent)</p>
+                        </div>
+                        <div class="info-box">
+                            <h4>Algorithm</h4>
+                            <p class="metric-value">Random Forest</p>
+                            <p class="metric-label">100 Decision Trees</p>
+                        </div>
+                        <div class="info-box">
+                            <h4>Average Error</h4>
+                            <p class="metric-value">±26.5</p>
+                            <p class="metric-label">Units (RMSE)</p>
+                        </div>
+                        <div class="info-box">
+                            <h4>Training Data</h4>
+                            <p class="metric-value">80/20</p>
+                            <p class="metric-label">Train/Test Split</p>
+                        </div>
+                        <div class="info-box">
+                            <h4>Input Features</h4>
+                            <p class="metric-value">8</p>
+                            <p class="metric-label">Crop, State, Area, Rainfall, etc.</p>
+                        </div>
+                        <div class="info-box">
+                            <h4>Key Factor</h4>
+                            <p class="metric-value">82%</p>
+                            <p class="metric-label">Crop Type Importance</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- RIGHT: Model Analysis & Feature Importance -->
+            <div class="column-right">
+                <section class="card">
+                    <h2>📈 Model Analysis & Feature Importance</h2>
+                    <div class="analysis-image">
+                        <img src="assets/model-analysis.png" alt="Model Analysis: Actual vs Predicted Yield and Feature Importance">
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- BOTTOM SECTION: Prediction Forms & Results -->
+        <div class="layout-wrapper">
+            <!-- LEFT COLUMN: Batch Prediction -->
+            <div class="column-left">
+                <section class="card">
+                    <h2>1. Batch Prediction (Upload CSV)</h2>
+                    <form id="uploadForm">
+                        <input type="file" id="csvFile" accept=".csv" required>
+                        <button type="submit">Upload & Analyze</button>
+                    </form>
+                    <p id="uploadStatus" class="status-msg"></p>
+                </section>
+            </div>
+
+            <!-- RIGHT COLUMN: Single Prediction -->
+            <div class="column-right">
+                <section class="card">
+                    <h2>2. Single Prediction (Manual Input)</h2>
+                    <form id="predictForm">
+                        <div class="grid-2-col">
+                    <div>
+                        <label for="crop">Crop Type:</label>
+                        <select id="crop" required>
+                            <option value="">Select a Crop</option>
+                            <option value="Arecanut">Arecanut</option>
+                            <option value="Arhar/Tur">Arhar/Tur</option>
+                            <option value="Bajra">Bajra</option>
+                            <option value="Banana">Banana</option>
+                            <option value="Barley">Barley</option>
+                            <option value="Black pepper">Black pepper</option>
+                            <option value="Cardamom">Cardamom</option>
+                            <option value="Cashewnut">Cashewnut</option>
+                            <option value="Castor seed">Castor seed</option>
+                            <option value="Coconut ">Coconut </option>
+                            <option value="Coriander">Coriander</option>
+                            <option value="Cotton(lint)">Cotton(lint)</option>
+                            <option value="Cowpea(Lobia)">Cowpea(Lobia)</option>
+                            <option value="Dry chillies">Dry chillies</option>
+                            <option value="Garlic">Garlic</option>
+                            <option value="Ginger">Ginger</option>
+                            <option value="Gram">Gram</option>
+                            <option value="Groundnut">Groundnut</option>
+                            <option value="Guar seed">Guar seed</option>
+                            <option value="Horse-gram">Horse-gram</option>
+                            <option value="Jowar">Jowar</option>
+                            <option value="Jute">Jute</option>
+                            <option value="Khesari">Khesari</option>
+                            <option value="Linseed">Linseed</option>
+                            <option value="Maize">Maize</option>
+                            <option value="Masoor">Masoor</option>
+                            <option value="Mesta">Mesta</option>
+                            <option value="Moong(Green Gram)">Moong(Green Gram)</option>
+                            <option value="Moth">Moth</option>
+                            <option value="Niger seed">Niger seed</option>
+                            <option value="Oilseeds total">Oilseeds total</option>
+                            <option value="Onion">Onion</option>
+                            <option value="Other  Rabi pulses">Other  Rabi pulses</option>
+                            <option value="Other Cereals">Other Cereals</option>
+                            <option value="Other Kharif pulses">Other Kharif pulses</option>
+                            <option value="Other Summer Pulses">Other Summer Pulses</option>
+                            <option value="Peas & beans (Pulses)">Peas & beans (Pulses)</option>
+                            <option value="Potato">Potato</option>
+                            <option value="Ragi">Ragi</option>
+                            <option value="Rapeseed &Mustard">Rapeseed &Mustard</option>
+                            <option value="Rice">Rice</option>
+                            <option value="Safflower">Safflower</option>
+                            <option value="Sannhamp">Sannhamp</option>
+                            <option value="Sesamum">Sesamum</option>
+                            <option value="Small millets">Small millets</option>
+                            <option value="Soyabean">Soyabean</option>
+                            <option value="Sugarcane">Sugarcane</option>
+                            <option value="Sunflower">Sunflower</option>
+                            <option value="Sweet potato">Sweet potato</option>
+                            <option value="Tapioca">Tapioca</option>
+                            <option value="Tobacco">Tobacco</option>
+                            <option value="Turmeric">Turmeric</option>
+                            <option value="Urad">Urad</option>
+                            <option value="Wheat">Wheat</option>
+                            <option value="other oilseeds">other oilseeds</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="state">State:</label>
+                                                <select id="state" required>
+                            <option value="">Select a State</option>
+                            <option value="Andhra Pradesh">Andhra Pradesh</option>
+                            <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                            <option value="Assam">Assam</option>
+                            <option value="Bihar">Bihar</option>
+                            <option value="Chhattisgarh">Chhattisgarh</option>
+                            <option value="Delhi">Delhi</option>
+                            <option value="Goa">Goa</option>
+                            <option value="Gujarat">Gujarat</option>
+                            <option value="Haryana">Haryana</option>
+                            <option value="Himachal Pradesh">Himachal Pradesh</option>
+                            <option value="Jammu and Kashmir">Jammu and Kashmir</option>
+                            <option value="Jharkhand">Jharkhand</option>
+                            <option value="Karnataka">Karnataka</option>
+                            <option value="Kerala">Kerala</option>
+                            <option value="Madhya Pradesh">Madhya Pradesh</option>
+                            <option value="Maharashtra">Maharashtra</option>
+                            <option value="Manipur">Manipur</option>
+                            <option value="Meghalaya">Meghalaya</option>
+                            <option value="Mizoram">Mizoram</option>
+                            <option value="Nagaland">Nagaland</option>
+                            <option value="Odisha">Odisha</option>
+                            <option value="Puducherry">Puducherry</option>
+                            <option value="Punjab">Punjab</option>
+                            <option value="Sikkim">Sikkim</option>
+                            <option value="Tamil Nadu">Tamil Nadu</option>
+                            <option value="Telangana">Telangana</option>
+                            <option value="Tripura">Tripura</option>
+                            <option value="Uttar Pradesh">Uttar Pradesh</option>
+                            <option value="Uttarakhand">Uttarakhand</option>
+                            <option value="West Bengal">West Bengal</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="season">Season:</label>
+                        <select id="season" required>
+                            <option value="">Select a Season</option>
+                            <option value="Whole Year ">Whole Year</option>
+                            <option value="Kharif     ">Kharif</option>
+                            <option value="Rabi       ">Rabi</option>
+                            <option value="Autumn     ">Autumn</option>
+                            <option value="Summer     ">Summer</option>
+                            <option value="Winter     ">Winter</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="area">Area (Hectares):</label>
+                        <input type="number" id="area" required>
+                    </div>
+                    <div>
+                        <label for="rainfall">Annual Rainfall (mm):</label>
+                        <input type="number" id="rainfall" required>
+                    </div>
+                    <div>
+                        <label for="fertilizer">Fertilizer Used (kg):</label>
+                        <input type="number" id="fertilizer" required>
+                    </div>
+                    <div>
+                        <label for="pesticide">Pesticide Used (kg):</label>
+                        <input type="number" id="pesticide" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary">Predict Yield</button>
+            </form>
+                </section>
+            </div>
+        </div>
+
+        <!-- PREDICTION RESULTS SECTION -->
+        <div class="layout-wrapper">
+            <!-- FULL WIDTH: Prediction Results -->
+            <div class="column-left" style="width: 100%;">
+                <section class="card results-section" id="resultsSection" style="display: none;">
+                    <h2>📊 Prediction Results & Model Performance</h2>
+                    
+                    <div class="metrics-grid">
+                        <div class="metric-box">
+                            <h3>Predicted Yield</h3>
+                            <p id="yieldResult" class="highlight-text">--</p>
+                        </div>
+                        <div class="metric-box">
+                            <h3>Model Accuracy (R²)</h3>
+                            <p id="accuracyResult" class="highlight-text">--</p>
+                        </div>
+                    </div>
+                    
+                    <div class="charts-grid">
+                        <div class="chart-wrapper">
+                            <h3>Feature Importance</h3>
+                            <div class="chart-container">
+                                <canvas id="featureChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-wrapper">
+                            <h3>Model Performance</h3>
+                            <div class="stats-box">
+                                <p><strong>Algorithm:</strong> Random Forest Regressor</p>
+                                <p><strong>Trees:</strong> 100</p>
+                                <p><strong>Training Samples:</strong> 80%</p>
+                                <p><strong>Test Samples:</strong> 20%</p>
+                                <p id="performanceStats"></p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
